@@ -6,11 +6,19 @@ import { HistorySection } from '@/components/history-section'
 import { MissionSection } from '@/components/mission-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import type { Dictionary } from '@/lib/i18n/types'
+import type { Dictionary, Locale } from '@/lib/i18n/types'
 import { sectionIds } from '@/lib/site'
 import { buildStructuredData } from '@/lib/structured-data'
 
-export function LandingPage({ dictionary }: { dictionary: Dictionary }) {
+export function LandingPage({
+  dictionary,
+  language,
+  onLanguageChange,
+}: {
+  dictionary: Dictionary
+  language: Locale
+  onLanguageChange: (language: Locale) => void
+}) {
   const structuredData = JSON.stringify(buildStructuredData(dictionary)).replace(/</g, '\\u003c')
 
   return (
@@ -22,7 +30,7 @@ export function LandingPage({ dictionary }: { dictionary: Dictionary }) {
       >
         {dictionary.skipToContent}
       </a>
-      <SiteHeader dictionary={dictionary} />
+      <SiteHeader dictionary={dictionary} language={language} onLanguageChange={onLanguageChange} />
       <main id={sectionIds.content} tabIndex={-1} aria-labelledby="hero-title">
         <Hero dictionary={dictionary} />
         <AboutSection dictionary={dictionary} />

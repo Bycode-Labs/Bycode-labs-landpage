@@ -47,8 +47,7 @@ const html = `<!DOCTYPE html>
     <p>Esse endereço não faz parte do site da Bycode Labs.</p>
     <p lang="en-US">This address is not part of the Bycode Labs site.</p>
     <div class="actions">
-      <a class="primary" href="/prefer/pt-br" hreflang="pt-BR" lang="pt-BR">Ir para o início</a>
-      <a class="secondary" href="/prefer/en-us" hreflang="en-US" lang="en-US">Go to the homepage</a>
+      <a class="primary" href="/">Bycode Labs</a>
     </div>
   </main>
 </body>

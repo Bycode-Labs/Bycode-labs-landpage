@@ -3,9 +3,6 @@ import { HashLink } from '@/components/hash-link'
 import type { Dictionary } from '@/lib/i18n/types'
 import { sectionIds } from '@/lib/site'
 
-const reveal =
-  'motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-700 motion-safe:fill-mode-both'
-
 export function Hero({ dictionary }: { dictionary: Dictionary }) {
   const { hero } = dictionary
 
@@ -31,12 +28,12 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
       </picture>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/90 to-background/10 md:via-background/75"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f8fafc] from-15% via-[#f8fafc] via-50% to-[#f8fafc]/25 md:via-[38%] md:to-[#f8fafc]/10"
       />
 
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24 lg:pb-36 lg:pt-32">
         <p
-          className={`${reveal} inline-flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-card/80 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-ink`}
+          className="inline-flex w-fit items-center gap-2 rounded-full border border-accent/20 bg-card/80 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-accent-ink"
         >
           <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
           {hero.eyebrow}
@@ -44,21 +41,19 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
 
         <h1
           id="hero-title"
-          className={`${reveal} max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-6xl`}
-          style={{ animationDelay: '80ms' }}
+          className="max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-6xl"
         >
           {hero.titleStart}
-          <span className="text-accent">{hero.titleEmphasis}</span>
+          <span className="text-[#172554]">{hero.titleEmphasis}</span>
         </h1>
 
         <p
-          className={`${reveal} max-w-xl text-pretty text-lg leading-relaxed text-foreground`}
-          style={{ animationDelay: '160ms' }}
+          className="max-w-xl text-pretty text-lg leading-relaxed text-foreground"
         >
           {hero.subtitle}
         </p>
 
-        <div className={`${reveal} flex flex-wrap items-center gap-3`} style={{ animationDelay: '240ms' }}>
+        <div className="flex flex-wrap items-center gap-3">
           <HashLink
             href={`#${sectionIds.contact}`}
             className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-accent"
@@ -74,7 +69,7 @@ export function Hero({ dictionary }: { dictionary: Dictionary }) {
           </HashLink>
         </div>
 
-        <ul aria-label={hero.focusLabel} className={`${reveal} flex flex-wrap gap-2 pt-2`} style={{ animationDelay: '320ms' }}>
+        <ul aria-label={hero.focusLabel} className="flex flex-wrap gap-2 pt-2">
           {hero.focusAreas.map((area) => (
             <li key={area} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-primary shadow-sm">
               {area}

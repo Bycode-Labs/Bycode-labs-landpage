@@ -29,12 +29,7 @@ export function buildMetadata(dictionary: Dictionary): Metadata {
     publisher: siteConfig.name,
     category: 'technology',
     alternates: {
-      canonical: dictionary.path,
-      languages: {
-        'pt-BR': '/',
-        'en-US': '/en-us',
-        'x-default': '/',
-      },
+      canonical: '/',
     },
     openGraph: {
       type: 'website',

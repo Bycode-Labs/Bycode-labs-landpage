@@ -30,7 +30,7 @@ export type Dictionary = {
   locale: Locale
   htmlLang: 'pt-BR' | 'en-US'
   ogLocale: 'pt_BR' | 'en_US'
-  path: '/' | '/en-us'
+  path: '/'
   meta: {
     title: string
     description: string

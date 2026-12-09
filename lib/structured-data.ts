@@ -1,17 +1,7 @@
-import { otherLocale } from '@/lib/i18n'
 import type { Dictionary } from '@/lib/i18n/types'
 import { founders, siteConfig } from '@/lib/site'
 
-function pageUrl(path: '/' | '/en-us') {
-  return path === '/' ? siteConfig.url : `${siteConfig.url}${path}`
-}
-
 export function buildStructuredData(dictionary: Dictionary) {
-  const currentUrl = pageUrl(dictionary.path)
-  const alternate = otherLocale(dictionary.locale)
-  const alternateDictionaryPath = alternate === 'en-US' ? '/en-us' : '/'
-  const alternateUrl = pageUrl(alternateDictionaryPath)
-
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -50,15 +40,14 @@ export function buildStructuredData(dictionary: Dictionary) {
       },
       {
         '@type': 'WebPage',
-        '@id': `${currentUrl}#webpage`,
-        url: currentUrl,
+        '@id': `${siteConfig.url}/#webpage`,
+        url: siteConfig.url,
         name: dictionary.meta.title,
         description: dictionary.meta.description,
         inLanguage: dictionary.htmlLang,
         isPartOf: { '@id': `${siteConfig.url}/#website` },
         about: { '@id': `${siteConfig.url}/#organization` },
         primaryImageOfPage: `${siteConfig.url}${dictionary.meta.ogImage}`,
-        workTranslation: { '@id': `${alternateUrl}#webpage` },
       },
     ],
   }

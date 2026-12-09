@@ -5,7 +5,7 @@ export const enUS: Dictionary = {
   locale: 'en-US',
   htmlLang: 'en-US',
   ogLocale: 'en_US',
-  path: '/en-us',
+  path: '/',
   meta: {
     title: 'Bycode Labs | Software engineering and applied intelligence',
     description:

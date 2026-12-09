@@ -10,7 +10,3 @@ export const dictionaries: Record<Locale, Dictionary> = {
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale]
 }
-
-export function otherLocale(locale: Locale): Locale {
-  return locale === 'pt-BR' ? 'en-US' : 'pt-BR'
-}
