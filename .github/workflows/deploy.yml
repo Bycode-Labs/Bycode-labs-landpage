@@ -45,13 +45,20 @@ jobs:
             PROJECT_DIR="/var/www/landpage"
 
             # Ensure the project directory exists
-            mkdir -p $PROJECT_DIR
+            mkdir -p "$PROJECT_DIR"
 
-            # Extract the code directly into the project folder, overwriting old files
-            tar -xzf /tmp/project-build.tar.gz -C $PROJECT_DIR
+            # Replace the source. tar does not delete files that were removed from
+            # git, so the old app/page.tsx would stay and the build would keep
+            # publishing the previous layout. dist and the server env stay in place.
+            find "$PROJECT_DIR" -mindepth 1 -maxdepth 1 \
+              ! -name 'dist' \
+              ! -name '.env' \
+              ! -name '.env.local' \
+              ! -name '.env.production' \
+              -exec rm -rf {} +
 
-            # Clean up the archive file from the VPS
-            rm /tmp/project-build.tar.gz
+            tar -xzf /tmp/project-build.tar.gz -C "$PROJECT_DIR"
+            rm -f /tmp/project-build.tar.gz
 
             # Navigate to the folder and run the scripts
             cd $PROJECT_DIR
