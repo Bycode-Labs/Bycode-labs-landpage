@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /prefer/
+
+Host: https://bycodelabs.com
+Sitemap: https://bycodelabs.com/sitemap.xml
