@@ -13,8 +13,10 @@ echo "Build successful! Updating dist folder..."
 mkdir -p ./dist
 rm -rf ./dist/*
 cp -a $TEMP_DIST/. ./dist/
-# Docker writes the export for the deploy user only. Nginx reads it as www-data.
+# Nginx runs as www-data. It must be able to enter this folder and read dist.
+chmod a+x .
 chmod -R a+rX ./dist
+ls -l ./dist/index.html
 rm -rf $TEMP_DIST
 
 echo "Build complete! Files are available in the ./dist directory."
