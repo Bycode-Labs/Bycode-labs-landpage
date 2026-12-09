@@ -4,11 +4,23 @@ import Image from 'next/image'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { HashLink } from '@/components/hash-link'
-import { LocaleSwitcher } from '@/components/locale-switcher'
-import type { Dictionary } from '@/lib/i18n/types'
+import type { Dictionary, Locale } from '@/lib/i18n/types'
 import { sectionIds, siteConfig } from '@/lib/site'
 
-export function SiteHeader({ dictionary }: { dictionary: Dictionary }) {
+const languages = [
+  { locale: 'pt-BR', label: 'PT' },
+  { locale: 'en-US', label: 'EN' },
+] as const
+
+export function SiteHeader({
+  dictionary,
+  language,
+  onLanguageChange,
+}: {
+  dictionary: Dictionary
+  language: Locale
+  onLanguageChange: (language: Locale) => void
+}) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -64,7 +76,19 @@ export function SiteHeader({ dictionary }: { dictionary: Dictionary }) {
           >
             {header.contactCta}
           </HashLink>
-          <LocaleSwitcher locale={dictionary.locale} dictionary={dictionary} />
+          <div className="flex items-center gap-1" role="group" aria-label={dictionary.language.label}>
+            {languages.map((item) => (
+              <button
+                key={item.locale}
+                type="button"
+                onClick={() => onLanguageChange(item.locale)}
+                aria-pressed={language === item.locale}
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold ${language === item.locale ? 'bg-primary text-primary-foreground' : 'text-primary hover:bg-secondary'}`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
           <button
             ref={buttonRef}
             type="button"

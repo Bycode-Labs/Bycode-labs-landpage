@@ -1,6 +1,0 @@
-1:"$Sreact.fragment"
-3:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
-4:"$Sreact.suspense"
-2:["$","meta",null,{"httpEquiv":"refresh","content":"0; url=/"}]
-0:{"buildId":"2qKAIQL1Yldt5r3NDtver","rsc":["$","$1","c",{"children":[["$","main",null,{"className":"mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-6 px-5 py-24","children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"(function(){try{localStorage.setItem(\"bycode-locale\",\"pt-BR\");document.cookie=\"bycode_locale=pt-BR; Path=/; Max-Age=31536000; SameSite=Lax\";}catch(e){}location.replace(\"/\"+location.hash);})();"}}],["$","h1",null,{"className":"text-balance text-3xl font-semibold tracking-tight text-primary","children":"Abrindo a Bycode Labs em português"}],["$","p",null,{"children":["$","a",null,{"href":"/","hrefLang":"pt-BR","lang":"pt-BR","className":"inline-flex h-12 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground","children":"Continuar em português"}]}],["$","noscript",null,{"children":"$2"}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
-5:null
