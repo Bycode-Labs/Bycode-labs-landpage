@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Bycode Labs',
   url: 'https://bycodelabs.com',
-  email: 'contato@bycodelabs.com.br',
+  email: 'contato.bycode-labs@outlook.com',
   themeColor: '#1e3a8a',
   backgroundColor: '#f8fafc',
 } as const
